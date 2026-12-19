@@ -167,33 +167,20 @@ const faqs = [
 
 // FOOTER LINKS
 
+// FOOTER LINKS
+
 const footerGroups = [
   {
     heading: "Important Links",
     links: [
-      ["About us", "/about-us"],
-      ["Track your shipment", "/track-order"],
-      ["Cart", "/cart"],
-      ["Blogs", "/blogs"],
-      ["Dropshipping", "/dropshipping"],
-    ],
-  },
-  {
-    heading: "Help & Support",
-    links: [
-      ["Return and Exchange Policy", "/return-policy"],
-      ["Privacy Policy", "/privacy-policy"],
-      ["Terms and Conditions", "/terms-and-conditions"],
-      ["Shipping and Delivery", "/shipping-policy"],
-      ["Support", "/support"],
+      ["About Us", "https://outpickz.com/about-us"],
+      ["Track Your Shipment", "https://outpickz.com/track"],
     ],
   },
 ];
-
 // CONFIGURATION
 
 const storeUrl = (process.env.NEXT_PUBLIC_STORE_URL || "").replace(/\/$/, "");
-
 
 const email = "contactoutpickz@gmail.com";
 
@@ -201,17 +188,12 @@ const socials = [
   {
     Icon: Facebook,
     name: "Facebook",
-    url: process.env.NEXT_PUBLIC_FACEBOOK_URL,
+    url: "https://www.facebook.com/outpickz/?rdid=mWgRvvfrVSsA0Jkm",
   },
   {
     Icon: Instagram,
     name: "Instagram",
-    url: process.env.NEXT_PUBLIC_INSTAGRAM_URL,
-  },
-  {
-    Icon: Youtube,
-    name: "YouTube",
-    url: process.env.NEXT_PUBLIC_YOUTUBE_URL,
+    url: "https://www.instagram.com/outpickz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D",
   },
 ];
 
@@ -429,7 +411,10 @@ export default function CreatorClub() {
             aria-labelledby="process-heading"
           >
             <div className="cc-journey-heading">
-              <h2 id="process-heading">How It<br className="cc-journey-break" /> Works</h2>
+              <h2 id="process-heading">
+                How It
+                <br className="cc-journey-break" /> Works
+              </h2>
             </div>
 
             <ol className="cc-journey-steps">
@@ -439,7 +424,12 @@ export default function CreatorClub() {
                     <Icon size={34} strokeWidth={1.65} />
                   </span>
                   <div className="cc-journey-copy">
-                    <h3><span className="cc-journey-number" aria-hidden="true">{index + 1}.</span> {title}</h3>
+                    <h3>
+                      <span className="cc-journey-number" aria-hidden="true">
+                        {index + 1}.
+                      </span>{" "}
+                      {title}
+                    </h3>
                     <p>{description}</p>
                   </div>
                 </li>
@@ -488,7 +478,9 @@ export default function CreatorClub() {
             aria-labelledby="categories-heading"
           >
             <div className="cc-categories-heading">
-              <h2 id="categories-heading">Create What You <span>Love</span></h2>
+              <h2 id="categories-heading">
+                Create What You <span>Love</span>
+              </h2>
               <p>
                 Explore exciting product categories and create content that
                 reflects your unique style.
@@ -655,37 +647,33 @@ export default function CreatorClub() {
 
       {/* ================= FOOTER ================= */}
 
+      {/* ================= FOOTER ================= */}
+
       <footer className="footer">
         <div className="footer-inner">
+          {/* FOOTER BRAND */}
+
           <div className="footer-brand">
             <Logo />
 
             <p>Build your business. We'll handle the rest.</p>
 
             <div className="socials">
-              {socials.map(({ Icon, name, url }) =>
-                url ? (
-                  <a
-                    key={name}
-                    href={url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={name}
-                  >
-                    <Icon size={20} />
-                  </a>
-                ) : (
-                  <span
-                    key={name}
-                    title={name + " — link not configured"}
-                    aria-label={name}
-                  >
-                    <Icon size={20} />
-                  </span>
-                ),
-              )}
+              {socials.map(({ Icon, name, url }) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                >
+                  <Icon size={20} />
+                </a>
+              ))}
             </div>
           </div>
+
+          {/* IMPORTANT LINKS */}
 
           {footerGroups.map((group) => (
             <div className="footer-group" key={group.heading}>
@@ -694,7 +682,7 @@ export default function CreatorClub() {
               <ul>
                 {group.links.map(([label, route]) => (
                   <li key={label}>
-                    <a href={storeUrl + route}>
+                    <a href={route}>
                       <ChevronRight size={14} />
                       {label}
                     </a>
@@ -703,6 +691,8 @@ export default function CreatorClub() {
               </ul>
             </div>
           ))}
+
+          {/* CONTACT US */}
 
           <div className="footer-contact">
             <h3>Contact Us</h3>
@@ -713,6 +703,8 @@ export default function CreatorClub() {
             </a>
           </div>
         </div>
+
+        {/* COPYRIGHT */}
 
         <div className="copyright">
           Copyright © {new Date().getFullYear()} OUTPICKZ PRIVATE LIMITED. All
