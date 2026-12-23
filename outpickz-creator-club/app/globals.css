@@ -847,9 +847,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 
   /* Cards travel left to right into their original staircase positions. */
 .cc-journey-step[data-cc-reveal-state="visible"] {
-  animation: cc-journey-slide-in 0.95s
+  animation: cc-journey-slide-in 0.8s
     cubic-bezier(0.25, 0.46, 0.45, 0.94)
-    calc(var(--cc-reveal-delay, 0ms) * 0.5) backwards;
+    calc(var(--cc-reveal-delay, 0ms) * 0.35) backwards;
 }
 
   /* Preserve keyboard accessibility during pending/reveal states. */
