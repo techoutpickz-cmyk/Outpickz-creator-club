@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import CreatorClubForm from "./CreatorClubForm";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import useScrollReveal from "./useScrollReveal";
 
 import {
   ArrowRight,
@@ -221,7 +222,7 @@ function Logo() {
 
 function SectionHeading({ children, id }) {
   return (
-    <div className="section-heading">
+    <div className="section-heading" data-cc-reveal="heading">
       <span aria-hidden="true" />
 
       <h2 id={id}>{children}</h2>
@@ -239,6 +240,9 @@ export default function CreatorClub() {
   const [active, setActive] = useState("overview");
 
   const [showModal, setShowModal] = useState(false);
+
+  const mainRef = useRef(null);
+  useScrollReveal(mainRef);
 
   // ACTIVE NAVIGATION
 
@@ -332,17 +336,17 @@ export default function CreatorClub() {
         </div>
       </header>
 
-      <main id="overview">
+      <main id="overview" ref={mainRef}>
         {/* ================= HERO BANNER ================= */}
 
         <section className="hero" aria-labelledby="hero-heading">
           <div className="hero-photo">
             <Image
-              src="/images/creator-desk.webp"
-              alt="A bright creator studio with ring light, laptop and blush pink headphones"
+              src="/images/creator-hero-banner.webp"
+              alt="A blush pink creator studio with podcast microphone, camera, headphones and laptop"
               fill
               priority
-              sizes="(max-width: 820px) 100vw, 57vw"
+              sizes="100vw"
             />
           </div>
 
@@ -353,7 +357,7 @@ export default function CreatorClub() {
               <h1 id="hero-heading">
                 Create, Collaborate,
                 <br className="desktop-break" />
-                Grow with Outpickz.
+                Grow with <span className="hero-brand-name">Outpickz.</span>
               </h1>
 
               <p className="hero-description">
@@ -383,7 +387,7 @@ export default function CreatorClub() {
             className="about-panel"
             aria-labelledby="about-heading"
           >
-            <h2 id="about-heading">
+            <h2 id="about-heading" data-cc-reveal="about">
               What is Outpickz
               <br />
               Creator Club?
@@ -391,7 +395,7 @@ export default function CreatorClub() {
 
             <div className="about-divider" />
 
-            <p>
+            <p data-cc-reveal="about">
               It's a collaboration program where creators receive products from
               Outpickz in exchange for content like reels, posts, and reviews.
               It’s a great opportunity to build your portfolio while working
@@ -410,7 +414,7 @@ export default function CreatorClub() {
             id="how-it-works"
             aria-labelledby="process-heading"
           >
-            <div className="cc-journey-heading">
+            <div className="cc-journey-heading" data-cc-reveal="heading">
               <h2 id="process-heading">
                 How It
                 <br className="cc-journey-break" /> Works
@@ -419,7 +423,7 @@ export default function CreatorClub() {
 
             <ol className="cc-journey-steps">
               {steps.map(({ Icon, title, description }, index) => (
-                <li className="cc-journey-step" key={title}>
+                <li className="cc-journey-step" key={title} data-cc-reveal="step">
                   <span className="cc-journey-icon" aria-hidden="true">
                     <Icon size={34} strokeWidth={1.65} />
                   </span>
@@ -444,7 +448,7 @@ export default function CreatorClub() {
             className="cc-rewards section-space"
             aria-labelledby="benefits-heading"
           >
-            <h2 id="benefits-heading">What You Get</h2>
+            <h2 id="benefits-heading" data-cc-reveal="heading">What You Get</h2>
 
             <div className="cc-rewards-feature">
               <div className="cc-rewards-photo" aria-hidden="true">
@@ -455,14 +459,14 @@ export default function CreatorClub() {
                   sizes="(max-width: 820px) 90vw, 92vw"
                 />
               </div>
-              <div className="cc-rewards-feature-copy">
+              <div className="cc-rewards-feature-copy" data-cc-reveal="benefit">
                 <h3>{benefits[0].text}</h3>
               </div>
             </div>
 
             <div className="cc-rewards-grid">
               {benefits.slice(1).map(({ Icon, text }) => (
-                <article className="cc-rewards-card" key={text}>
+                <article className="cc-rewards-card" key={text} data-cc-reveal="benefit">
                   <Icon size={42} strokeWidth={1.55} aria-hidden="true" />
                   <h3>{text}</h3>
                 </article>
@@ -478,10 +482,10 @@ export default function CreatorClub() {
             aria-labelledby="categories-heading"
           >
             <div className="cc-categories-heading">
-              <h2 id="categories-heading">
+              <h2 id="categories-heading" data-cc-reveal="category-heading">
                 Create What You <span>Love</span>
               </h2>
-              <p>
+              <p data-cc-reveal="category-heading">
                 Explore exciting product categories and create content that
                 reflects your unique style.
               </p>
@@ -498,7 +502,7 @@ export default function CreatorClub() {
                       sizes="(max-width: 820px) 46vw, 23vw"
                     />
                   </div>
-                  <h3>{title}</h3>
+                  <h3 data-cc-reveal="category">{title}</h3>
                 </article>
               ))}
             </div>
@@ -517,9 +521,9 @@ export default function CreatorClub() {
             </div>
 
             <div className="who-copy">
-              <h2 id="who-heading">Who Can Join?</h2>
+              <h2 id="who-heading" data-cc-reveal="who">Who Can Join?</h2>
 
-              <p>
+              <p data-cc-reveal="who">
                 Anyone who creates content — influencers, students, small
                 creators, or anyone passionate about content creation. If you
                 can create engaging content, you can be part of Outpickz Creator
@@ -539,7 +543,7 @@ export default function CreatorClub() {
             <div className="expect-content">
               <ul>
                 {expectations.map((item) => (
-                  <li key={item}>
+                  <li key={item} data-cc-reveal="expectation">
                     <span className="check">
                       <Check size={20} strokeWidth={2.4} aria-hidden="true" />
                     </span>
@@ -573,7 +577,7 @@ export default function CreatorClub() {
 
             <div className="format-grid">
               {contentFormats.map(({ Icon, title, description }) => (
-                <article className="format-card" key={title}>
+                <article className="format-card" key={title} data-cc-reveal="format">
                   <div className="extra-icon">
                     <Icon size={29} strokeWidth={1.5} aria-hidden="true" />
                   </div>
@@ -599,7 +603,7 @@ export default function CreatorClub() {
 
             <div className="faq-accordion">
               {faqs.map(([question, answer]) => (
-                <details className="faq-item" key={question}>
+                <details className="faq-item" key={question} data-cc-reveal="faq">
                   <summary>
                     <span>{question}</span>
 
@@ -615,7 +619,7 @@ export default function CreatorClub() {
               ))}
             </div>
 
-            <p className="faq-contact">
+            <p className="faq-contact" data-cc-reveal="faq">
               Still have a question?{" "}
               <a href={"mailto:" + email}>Contact our team</a>
             </p>
@@ -629,16 +633,16 @@ export default function CreatorClub() {
             aria-labelledby="apply-heading"
           >
             <div>
-              <h2 id="apply-heading">How to Apply</h2>
+              <h2 id="apply-heading" data-cc-reveal="apply">How to Apply</h2>
 
-              <p>
+              <p data-cc-reveal="apply">
                 Click Apply Now to fill out the application form. Our team will
                 review your profile and contact you if you're selected for
                 collaboration.
               </p>
             </div>
 
-            <button className="button primary" onClick={openApplication}>
+            <button className="button primary" onClick={openApplication} data-cc-reveal="apply">
               Apply Now <ArrowRight size={19} />
             </button>
           </section>

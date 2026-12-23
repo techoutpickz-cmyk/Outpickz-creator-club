@@ -39,3 +39,17 @@ For a production build, run `npm run build` followed by `npm start`.
 
 The layout is an original implementation of the provided design, not a flattened
 screenshot. All text, icons, links, sections, and buttons are editable JSX/CSS.
+
+## Scroll animations and favicon
+- Hero copy has a distinct staggered fade-up entrance animation; the rest of the landing page reveals
+  once as its content enters the viewport. How It Works steps reveal individually
+  with a left-to-right slide and at least 480ms staggering when multiple steps enter quickly.
+- `components/creatorclub/useScrollReveal.js` uses one IntersectionObserver
+  per page. Reduced-motion settings, keyboard focus and unsupported observers
+  keep content accessible. No new package is required.
+- Favicons are configured in `app/layout.jsx` via Next.js metadata, and the files
+  under `public/assets/img/favicons/` are derived from the supplied logo's brand
+  mark. Replace the files in that folder with your official favicon set if needed.
+
+## Full-width hero banner
+- The new creator-studio background is a generated WebP asset at `public/images/creator-hero-banner.webp`. Desktop uses a full-bleed photo; mobile stacks live text above a right-aligned image crop. The existing navigation, CTA handlers and entrance animations remain intact.
