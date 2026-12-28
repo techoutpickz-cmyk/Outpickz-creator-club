@@ -41,15 +41,30 @@ The layout is an original implementation of the provided design, not a flattened
 screenshot. All text, icons, links, sections, and buttons are editable JSX/CSS.
 
 ## Scroll animations and favicon
-- Hero copy has a distinct staggered fade-up entrance animation; the rest of the landing page reveals
-  once as its content enters the viewport. How It Works steps reveal individually
-  with a left-to-right slide and at least 480ms staggering when multiple steps enter quickly.
-- `components/creatorclub/useScrollReveal.js` uses one IntersectionObserver
-  per page. Reduced-motion settings, keyboard focus and unsupported observers
-  keep content accessible. No new package is required.
+- Creator Club uses the same scroll-reveal keyframes and timing as the Outpickz
+  Dropshipping page: 850ms standard reveals, 1100ms image wipes, 140ms card
+  staggering (capped at 560ms), and the same cubic-bezier easing.
+- The static hero uses staggered 850ms fade-up text (130ms spacing) and a
+  1350ms initial image zoom; the hero CTA row fades together at 260ms without translation.
+  How It Works uses the Dropshipping card-reveal
+  effect, without changing the staircase layout.
+- `components/creatorclub/useScrollReveal.js` uses the Web Animations API and
+  one IntersectionObserver per page; scroll reveals run once. The mobile
+  breakpoint (600px) removes scroll staggering and replaces horizontal
+  entrance effects with a vertical rise. Reduced motion and unsupported
+  browser APIs leave the content visible. No new package is required.
 - Favicons are configured in `app/layout.jsx` via Next.js metadata, and the files
   under `public/assets/img/favicons/` are derived from the supplied logo's brand
   mark. Replace the files in that folder with your official favicon set if needed.
 
 ## Full-width hero banner
 - The new creator-studio background is a generated WebP asset at `public/images/creator-hero-banner.webp`. Desktop uses a full-bleed photo; mobile stacks live text above a right-aligned image crop. The existing navigation, CTA handlers and entrance animations remain intact.
+
+
+## Mobile hero and How It Works
+- At widths up to 820px, the hero image is clipped to its own frame, uses
+  a short opacity-only fade, and has a smaller gap above the image.
+- The mobile journey has a distinct 740ms left-to-right reveal, with
+  160ms between nearby card starts (delay capped at 480ms).
+- Desktop image zoom and desktop journey card animations keep their
+  original behavior. Mobile reduced-motion settings still disable reveals.
