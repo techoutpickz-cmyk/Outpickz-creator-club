@@ -500,7 +500,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 
 .cc-rewards-feature-copy h3 {
   font-family: var(--heading);
-  font-size: var(--subheading-size);
+  font-size: 32px;
   font-weight: 600;
   line-height: 1.13;
   letter-spacing: -.025em;
